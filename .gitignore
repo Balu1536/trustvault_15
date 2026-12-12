@@ -35,10 +35,12 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Local personal study guides
+PROJECT_GUIDE.md
+TrustVault_Project_Guide.pdf
+
 # Explicitly keep core security & project documentation tracked
 !THREATS.md
 !PROMPTS.md
 !README.md
-!PROJECT_GUIDE.md
-!TrustVault_Project_Guide.pdf
 !trustvault_comprehensive_test_suite.md
