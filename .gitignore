@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+dist/
+*/dist/
+build/
+*.tsbuildinfo
+
+# Environment & secrets (keep .env.example tracked)
+.env
+*.env
+!.env.example
+
+# Isolated private document storage (runtime user uploads)
+backend/private_storage/
+private_storage/
+
+# Test & tool artifacts
+frontend/test-results/
+frontend/playwright-report/
+playwright-report/
+test-results/
+coverage/
+
+# Logs & temp files
+*.log
+npm-debug.log*
+*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Explicitly keep core security & project documentation tracked
+!THREATS.md
+!PROMPTS.md
+!README.md
+!PROJECT_GUIDE.md
+!TrustVault_Project_Guide.pdf
+!trustvault_comprehensive_test_suite.md

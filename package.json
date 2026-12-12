@@ -1,0 +1,22 @@
+{
+  "name": "trustvault",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node"
+  },
+  "scripts": {
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "migrate": "npm --workspace=backend run migrate",
+    "test:security": "npm --workspace=backend run test:security",
+    "test:e2e": "npm --workspace=frontend run test:e2e"
+  },
+  "dependencies": {
+    "rollup": "npm:@rollup/wasm-node@^4.70.1"
+  }
+}
