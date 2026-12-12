@@ -23,13 +23,3 @@ services:
         fromDatabase:
           name: trustvault-db
           property: connectionString
-      - key: CORS_ORIGIN
-        sync: false
-      - key: FRONTEND_URL
-        sync: false
-      - key: GOOGLE_CLIENT_ID
-        sync: false
-      - key: GOOGLE_CLIENT_SECRET
-        sync: false
-      - key: GOOGLE_REDIRECT_URI
-        sync: false

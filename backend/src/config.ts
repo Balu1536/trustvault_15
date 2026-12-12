@@ -19,8 +19,15 @@ export const config = {
     process.env.STORAGE_DIR || path.join(backendRoot, 'private_storage')
   ),
   maxUploadBytes: Number(process.env.MAX_UPLOAD_BYTES || 50 * 1024 * 1024), // 50 MB
-  corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
-  frontendUrl: process.env.FRONTEND_URL || process.env.CORS_ORIGIN || 'http://localhost:5173',
+  corsOrigin:
+    process.env.CORS_ORIGIN ||
+    process.env.RENDER_EXTERNAL_URL ||
+    'http://localhost:5173',
+  frontendUrl:
+    process.env.FRONTEND_URL ||
+    process.env.CORS_ORIGIN ||
+    process.env.RENDER_EXTERNAL_URL ||
+    'http://localhost:5173',
   cookieSecure: process.env.COOKIE_SECURE !== 'false',
   googleClientId: process.env.GOOGLE_CLIENT_ID || '',
   googleClientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
