@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -10,6 +13,7 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     helmet({
@@ -46,6 +50,22 @@ export function createApp() {
   app.use('/api/documents', documentsRouter);
 
   // Never expose private_storage or static upload paths (G1)
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'Not found' });
+  });
+
+  // In single-origin production deployments (e.g. Render), serve the built React SPA
+  if (process.env.SERVE_FRONTEND === 'true') {
+    const __dirname = path.dirname(fileURLToPath(import.meta.url));
+    const frontendDist = path.resolve(__dirname, '../../frontend/dist');
+    if (fs.existsSync(frontendDist)) {
+      app.use(express.static(frontendDist));
+      app.get('*', (_req, res) => {
+        res.sendFile(path.join(frontendDist, 'index.html'));
+      });
+    }
+  }
+
   app.use((_req, res) => {
     res.status(404).json({ error: 'Not found' });
   });
