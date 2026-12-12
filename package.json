@@ -15,8 +15,5 @@
     "migrate": "npm --workspace=backend run migrate",
     "test:security": "npm --workspace=backend run test:security",
     "test:e2e": "npm --workspace=frontend run test:e2e"
-  },
-  "dependencies": {
-    "rollup": "npm:@rollup/wasm-node@^4.70.1"
   }
 }
